@@ -40,3 +40,44 @@ mpirun -n 4 parflow default_single
 
 Note the pfidb file contains processor topology (comes from key/value
 pairs in tcl script) the pfidb file must be regenerated.
+
+# How can a debug ParFlow with GDB?
+
+For sequential jobs just do the a normal gdb session running parflow on the pfidb file.  See previous question for creating the pfidb file.
+
+For parallel debugging with MPI gdbserver can be used.  gdbserver is a
+utility to enable remote debugging with gdb.  gdbserver starts a
+socket connection and a gdb session is attached to enable debugging
+the program launched under gdbserver.
+
+Simple example using OpenMPI to debug rank 0.   mpirun is used to launch gdbserver running ParFlow on rank 0 and normal Parflow on ranks 1-3.   Other MPI versions will require different syntax for launching multi-executable runs.
+
+```bash
+mpirun -n 1 gdbserver :2000 parflow default_single : -n 3 parflow default_single
+```
+
+The gdbserver process in rank 0 will pause until a GDB session is attached.  In a separate Launch GDB :
+
+```bash
+gdb $(which parflow)
+```
+
+and attach to the gdbserver port:
+
+```bash
+(gdb) target remote :2000
+```
+Multiple ranks can be debugged by launching starting multiple gdbserver instances:
+
+```bash
+mpirun -n 1 gdbserver :2000 parflow default_single : \
+       -n 1 gdbserver :2001  parflow default_single : \
+       -n 1 gdbserver :2002  parflow default_single : \
+       -n 1 gdbserver :2003  parflow default_single
+```
+
+This will require 4 gdb sessions attached to each of the gdbserver
+instances.  A different port is required for each gdbserver.
+
+The [OpenMPI FAQ](https://www.open-mpi.org/faq/?category=debugging) has an alternative method using a while loop to sleep until a gdb session is attached.
+
