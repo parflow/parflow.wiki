@@ -1,3 +1,3 @@
 Welcome to the ParFlow Wiki.
 
-[[FAQ|FAQ]]
+[[ParFlow FAQ|ParFlow FAQ]]
