@@ -43,7 +43,7 @@ pairs in tcl script) the pfidb file must be regenerated.
 
 # How can a debug ParFlow with GDB?
 
-For sequential jobs just do the a normal gdb session running parflow on the pfidb file.  See previous question for creating the pfidb file.
+For sequential jobs use a normal gdb session running parflow on the pfidb file.  See previous question for creating the pfidb file.
 
 For parallel debugging with MPI gdbserver can be used.  gdbserver is a
 utility to enable remote debugging with gdb.  gdbserver starts a
