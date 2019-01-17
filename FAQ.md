@@ -2,7 +2,7 @@
 
 Example of running Parflow splitting the TCL processing from running the code.  The tcl pfwritedb command will create a pfidb file that can be used to run parflow.  First, edit the TCL script (e.g. default_single.tcl) and change the pfrun command to pfwritedb and skip the post-processing steps:
 
-<
+```bash
 ...
 # remove the pfrun
 #pfrun default_single
@@ -15,7 +15,7 @@ exit
 
 pfundist default_single
 ...
->
+```
 
 Second, run the default_single tcl script to generate input file:
 
