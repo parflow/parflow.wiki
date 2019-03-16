@@ -87,7 +87,7 @@ Since the input is in a free form TCL script file, possibly with expressions, co
 
 # How can I find errors in my ParFlow TCL key/value pairs?
 
-Currently ParFlow error checking is lacking.   When the TCL script is initially parsed there is no error checking of values or keynames; the pfset command does not do any error checking.   Some error checking is done when key/value pairs when the pfrun is executed.   It is possible to use the wrong key name which is not currently flagged as an error.  A little help is provided in a `<run-name>.out.pftcl` file that is generated when the pfrun is executed.   Key/value pairs which are NOT used are flagged in the `<run-name>.out.pftcl` file with a "# Not used" flag.
+Currently ParFlow error checking is lacking.   When the TCL script is initially parsed there is no error checking of values or keynames; the pfset command does not do any error checking.   Some error checking is done on key/value pairs when the pfrun is executed.   It is easy to use the wrong key name which is not currently flagged as an error.  A little help is provided in a `<run-name>.out.pftcl` file that is generated when the pfrun is executed.   Key/value pairs which are NOT used are flagged in the `<run-name>.out.pftcl` file with a "# Not used" flag.  Looking at this file will can be used to find keys that may be incorrect.
 
 ```tcl
 # Not used
