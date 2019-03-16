@@ -81,3 +81,15 @@ instances.  A different port is required for each gdbserver.
 
 The [OpenMPI FAQ](https://www.open-mpi.org/faq/?category=debugging) has an alternative method using a while loop to sleep until a gdb session is attached.
 
+# How can I compare two ParFlow input files?
+
+Since the input is in a free form TCL script file, possibly with expressions, conditional logic, and loops, it can be hard to compare input.  A debugging file is generated with the `filename <run-name>.out.pftcl`.   This file has all of the TCL set commands used in input file after all TCL expressions have been evaluated.   The keys are also sorted.  Comparing this file using standard text comparison tools may be easier than comparing the original TCL inputs.
+
+# How can I find errors in my ParFlow TCL key/value pairs?
+
+Currently ParFlow error checking is lacking.   When the TCL script is initially parsed there is no error checking of values or keynames; the pfset command does not do any error checking.   Some error checking is done when key/value pairs when the pfrun is executed.   It is possible to use the wrong key name which is not currently flagged as an error.  A little help is provided in a `<run-name>.out.pftcl` file that is generated when the pfrun is executed.   Key/value pairs which are NOT used are flagged in the `<run-name>.out.pftcl` file with a "# Not used" flag.
+
+```tcl
+# Not used
+pfset TopoSlopesY.Geom.domain.Value "0.0"
+```
