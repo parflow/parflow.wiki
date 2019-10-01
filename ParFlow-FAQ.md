@@ -81,6 +81,23 @@ instances.  A different port is required for each gdbserver.
 
 The [OpenMPI FAQ](https://www.open-mpi.org/faq/?category=debugging) has an alternative method using a while loop to sleep until a gdb session is attached.
 
+# How can a trace a ParFlow run?
+
+When debugging it can be useful to see a function call trace of a run.  ParFlow includes a simple tracing utility called Etrace to facilitate this.    Etrace works with GNU GCC and Intel compilers.   You need to configure CMake with the etrace enabled:
+
+```
+   -DPARFLOW_ENABLE_ETRACE=TRUE
+```
+
+When ParFlow is run files with an .etrace suffice will be created that contain entry/exit tags for every function call.   Each MPI rank will create a trace file.   The 'etrace' Python script can parse these files into a human readable format:
+
+```bash
+  cd parflow/test
+  tclsh default_single.tcl 1 1 1
+  $PARFLOW_DIR/bin/etrace $PARBLOW_DIR/bin/parflow default_single.000000.etrace
+```
+The Etrace files generated are very large and running with Etrace will slow down execution significantly.
+
 # How can I compare two ParFlow input files?
 
 Since the input is in a free form TCL script file, possibly with expressions, conditional logic, and loops, it can be hard to compare input.  A debugging file is generated with the `filename <run-name>.out.pftcl`.   This file has all of the TCL set commands used in input file after all TCL expressions have been evaluated.   The keys are also sorted.  Comparing this file using standard text comparison tools may be easier than comparing the original TCL inputs.
