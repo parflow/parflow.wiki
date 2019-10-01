@@ -98,6 +98,8 @@ When ParFlow is run files with an .etrace suffice will be created that contain e
 ```
 The Etrace files generated are very large and running with Etrace will slow down execution significantly.
 
+http://ndevilla.free.fr/etrace/
+
 # How can I compare two ParFlow input files?
 
 Since the input is in a free form TCL script file, possibly with expressions, conditional logic, and loops, it can be hard to compare input.  A debugging file is generated with the `filename <run-name>.out.pftcl`.   This file has all of the TCL set commands used in input file after all TCL expressions have been evaluated.   The keys are also sorted.  Comparing this file using standard text comparison tools may be easier than comparing the original TCL inputs.
