@@ -83,10 +83,10 @@ The [OpenMPI FAQ](https://www.open-mpi.org/faq/?category=debugging) has an alter
 
 # How can a trace a ParFlow run?
 
-When debugging it can be useful to see a function call trace of a run.  ParFlow includes a simple tracing utility called Etrace to facilitate this.    Etrace works with GNU GCC and Intel compilers.   You need to configure CMake with the etrace enabled:
+When debugging it can be useful to see a function call trace of a run.  ParFlow includes a simple tracing utility called Etrace to facilitate this.    Etrace works with GNU GCC and Intel compilers.   You need to configure CMake with the etrace enabled and debug so symbol information is present:
 
 ```
-   -DPARFLOW_ENABLE_ETRACE=TRUE
+   -DCMAKE_BUILD_TYPE=Debug-DPARFLOW_ENABLE_ETRACE=TRUE
 ```
 
 When ParFlow is run files with an .etrace suffice will be created that contain entry/exit tags for every function call.   Each MPI rank will create a trace file.   The 'etrace' Python script can parse these files into a human readable format:
