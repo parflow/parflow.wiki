@@ -115,7 +115,7 @@ pfset TopoSlopesY.Geom.domain.Value "0.0"
 
 # How to run ParFlow tests with a small number of cores
 
-The ParFlow test suite runs a number of parallel tests when you configure with MPI with some of the tests requiring nine MPI Ranks.   If you are running on a laptop or PC you may not have nine cores.   Many MPI implementations will not overcommit cores (run with more ranks than cores).   Usually there is an option to enable overcommitting.  For example OpenMPI has an '--oversubscribe' flag.   You can set extra flags for MPI using the 'PARFLOW_MPIEXEC_EXTRA_FLAGS' environment flag.   For example:
+The ParFlow test suite runs a number of parallel tests when you configure with MPI with some of the tests requiring nine MPI Ranks.   If you are running on a laptop or PC you may not have nine cores.   Many MPI implementations will not overcommit cores (run with more ranks than cores) by default.   Usually there is an option to enable overcommitting.  For example OpenMPI has an '--oversubscribe' flag.   You can set extra flags for MPI using the 'PARFLOW_MPIEXEC_EXTRA_FLAGS' environment flag.   For example:
 
 ```bash
 export PARFLOW_MPIEXEC_EXTRA_FLAGS="--mca mpi_yield_when_idle 1 --oversubscribe"
