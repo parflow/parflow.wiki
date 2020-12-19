@@ -13,11 +13,15 @@ Users are invited to contribute their own guides but please adhere to the follow
 2. Follow the order in which you actually did the steps
 3. Use section headings and number them to help readers navigate 
 4. Test all links before posting; use the most recent releases whenever possible
-5. Indicate important details about your system that might lead to failures on others' computers. This might include some basics like the number of cores/threads.
+5. Indicate important details about your system that might lead to failures on others' computers. This might include some basics like the number of cores/threads
+6. Please create a new page for your installation guide and add a link to it below; you may find it useful to copy an existing page 
  
 ***
 
-## Coming soon:
+# Available installation guides
+As new guides are released they will be added here
+
+# Coming soon:
 These are in development and will be added as soon as they are completed (as of December 2020)
 
 1. **__A quick update (sync to GitHub) guide__**
