@@ -1,8 +1,12 @@
 # A ParFlow Installation Guide
 # MacOS-11.1 (Big Sur) - Factory condition (M1 or Intel chip)
+
+December 19, 2020
+
 By Nick Engdahl
 
-*This is a step-by-step guide for installing ParFlow and its supporting libraries on MacOS 11.1. The installation is for a completely new computer or OS installation without any of the required libraries already installed.*
+
+*This is a step-by-step guide for installing ParFlow and its supporting libraries on MacOS 11.1. The installation is for a completely new computer or OS installation without any of the required programs, compilers, or libraries already installed.*
 
 *Note: These instructions have been tested on Apple and Intel chips. The differences in the installation for each chip are noted inline below. This guide uses MacOS' native `clang` compiler as much as possible to avoid symbolic link issues that may arise when using gcc.* 
 
