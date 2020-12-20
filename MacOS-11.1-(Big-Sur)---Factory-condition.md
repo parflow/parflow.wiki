@@ -213,6 +213,6 @@ The following tests FAILED:
 	175 - clm_slope.tcl_3_3_1 (Failed)
 Errors while running CTest
 ```
-Since this was run on an M1 chip (8 cores total; 4-high, 4-low), all the tests that require more 8 cores failed. 
+Since this was run on an M1 chip (8 cores total; 4-high, 4-low), all the tests that require more 8 cores failed. If you're on a Mac with an Apple chip you can verify that it is running natively by opening `Activity Monitor` while the `make test` is running. Find `parflow` and look in the "Architecture" column. If it says "Apple" you're running natively on the ARM chip; if it says "Intel" in that column then you're running through the "Rosetta 2" binary translator/emulator. You might see the latter if you inadvertently installed an Intel version of GCC. As of December 2020, if you open `Activity Monitor` and there is no "Architecture" column, news flash: you're on an Intel Mac. 
 
 ***
