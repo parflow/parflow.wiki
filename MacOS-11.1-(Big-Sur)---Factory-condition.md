@@ -178,7 +178,9 @@ Yes, that IS `gfortran` you see there. We're cheating a bit here. Silo wasn't pl
 
 ## 6.0 - Installing and testing ParFlow
 ### Installing with CMake
-CMake uses a separate build folder to "configure" everything, which is then copied to the "install" path after it all checks out.
+CMake uses a separate build folder to "configure" everything, which is then copied to the "install" path after it all checks out. The complete set of instructions to build, install, and test are in the block below
+
+*Note: The cmake command is really long so be sure to scroll over and copy the whole thing if you're taking the copy/paste route*
 ```
 > cd ~/PFTree
 > git clone https://github.com/parflow/parflow.git --branch master --single-branch
