@@ -21,10 +21,13 @@ Users are invited to contribute their own guides but please adhere to the follow
 # Available installation guides
 *As new guides are released they will be added here*
 
-[[MacOS-11.1-(Big-Sur)---Factory-condition|MacOS-11.1-(Big-Sur)---Factory-condition]]
+[[MacOS-11.1 (Big Sur) - Factory-condition (M1 or Intel) - December 2020|MacOS-11.1-(Big-Sur)---Factory-condition]]
 
-# Coming soon:
+
+***
+
+### Coming soon:
 These are in development and will be added as soon as they are completed (as of December 2020)
 
-1. **__A quick update (sync to GitHub) guide__**
+1. **__How to do a quick update (i.e. sync to GitHub and rebuild)__**
 
