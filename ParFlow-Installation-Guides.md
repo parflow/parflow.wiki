@@ -1,7 +1,7 @@
 This page contains a collection of guides meant to help users find the most similar tutorial for their particular computational setup. Each post is tagged with the OS details it was tested on and the installation type: 
 * _Factory condition_ = "factory new" computer/OS installation with no modifications
-* _New install_ = ParFlow has never been installed before but system is not new
-* _Upgrade_ = ParFlow or components may have been installed before; removal of outdated components may be necessary
+* _New install_ = ParFlow has never been installed before but system is not new; changes to the process may be necessary for your computer
+* _Upgrade_ = ParFlow or components may have been installed before; removal of outdated components may be necessary; changes to the process may be necessary for your computer
 
 For example, **_MacOS-11.1 (Big Sur) - Factory condition_**
 
