@@ -1,7 +1,7 @@
 # A ParFlow Installation Guide
 # MacOS-11.1 (Big Sur) - Factory condition (M1 or Intel chip)
 
-December 19, 2020
+December 20, 2020
 
 By Nick Engdahl
 
@@ -62,7 +62,7 @@ gcc version 10.2.0 (GCC)
 Your version info may differ. 
 
 #### For Macs with Apple chips
-As of December 2020, the Apple gfortran compiler doesn't have a version number and is labeled by the chip name "M1" but that might change s keep a sharp eye. In terminal, navigate to your "Downloads" folder then type
+As of December 2020, the gfortran compiler tuned for Apple's ARM architecture doesn't have a version number right now and is labeled by the chip name "M1" but that might change so keep a sharp eye and adjust filenames as needed. Download it from the website, then, in terminal, navigate to your "Downloads" folder then type
 ```
 >  sudo tar -xvf gfortran-m1-bin.tar -C /.
 ```
@@ -78,7 +78,8 @@ Thread model: posix
 Supported LTO compression algorithms: zlib
 gcc version 11.0.0 20201128 (experimental) (GCC) 
 ```
-Again, your version info may differ. The important thing here is to verify the `Target: aarch64-apple-darwin20` which shows that this is for Apple's ARM (RISC) chip.
+Again, your version info may differ. The important thing here is to verify the `Target: aarch64-apple-darwin20` which shows that this is for Apple's ARM chip.
+
 
 ## 2.0 - CMake setup
 CMake is used to build the ParFlow package and can be used to build some of the supporting packages. It's not included with MacOS by default but is fairly simple to build. You can find the latest build on the CMake downloads page here: [CMake downloads](https://cmake.org/download/)
@@ -107,7 +108,7 @@ and that does it for CMake.
 
 ## 3.0 - OpenMPI installation
 ### Defining necessary/helpful environment variables
-Before setting up OpenMPI were going to start adding a few things to the environment variables to make upgrading easier in the future. These first steps may seem abstract but you'll see later on where some of them are used. Environment variables may be in a different place depending on the shell you're using but the default is z-shell, which is what I'll assume you're using. IN your text editor of choice, add the following variables to your `.zshrc` configuration file, which lives in your home folder (i.e. `cd ~`):
+Before setting up OpenMPI were going to start adding a few things to the environment variables to make upgrading easier in the future. These first steps may seem abstract but you'll see later on where some of them are used. Environment variables may be in a different place depending on the shell you're using but the default is z-shell, which is what I'll assume you're using. In your text editor of choice (vim, for example), add the following variables to your `.zshrc` configuration file, which lives in your home folder (i.e. `cd ~`):
 ```
 export MPI_DIR=~/PFTree/OMPI-4.0.5
 export MPI_RUN_DIR=~/PFTree/OMPI-4.0.5/bin
@@ -123,10 +124,10 @@ That last line with PATH needs to be the last line in your .zshrc file. Next sou
 ```
 You can verify that those are defined using echo, for example `echo $MPI_DIR`
 
-The variables we set that involve MPI will be used presently and rest of those variables will be used later. 
+The variables we set here that involve MPI will be used presently and rest of those variables will be used a bit later. As we move through the installation you'll see some of those environment variables names pop up in the various configure commands; in each case you can change the path to one more to your liking, just be sure the path you create matches the defined variables or, at best, things won't be where you expect.
 
 ### Download and install OpenMPI
-You can find OpenMPI on GitHub but as of today those tend to be developer versions. Releases tend to be more stable so we'll use the most recent at [OpenMPI downloads](https://www.open-mpi.org/software/ompi/v4.0/) which is `openmpi-4.0.5.tar.gz` so go ahead and download that into "Downloads." Next navigate to PFTree and do the following
+You can find OpenMPI on GitHub but as of today those tend to be developer versions and I'd suggest you only use that if you plan to work directly on OpenMPI. Fortunately for the rest of us, the `Releases` are very stable so we'll use the most recent at [OpenMPI downloads](https://www.open-mpi.org/software/ompi/v4.0/) which today is `openmpi-4.0.5.tar.gz` so go ahead and download that into "Downloads" paying attention to the extension of the file since there are multiple versions on the OpenMPI page. Next we'll navigate to PFTree and do the following
 ```
 > cd ~/PFTree
 > mv ~/Documents/openmpi-4.0.5.tar . 
@@ -138,7 +139,7 @@ You can find OpenMPI on GitHub but as of today those tend to be developer versio
 That installation can take a long time but afterwards it can be verified with 
 ```
 > ompi_info
-                 Package: Open MPI stan.marsh@Stans-MacBook-Pro.local
+                 Package: Open MPI stan.marsh@Darsh-MacBook-Pro.local
                           Distribution
                 Open MPI: 4.0.5
   Open MPI repo revision: v4.0.5
@@ -164,23 +165,33 @@ The options passed to configure are important here as the latter points to a spe
 ## 5.0 - Installing the Silo library
 We have to download the Silo library the old fashioned way but the latest version can be found here [SILO download](https://wci.llnl.gov/simulation/computer-codes/silo/downloads) and I'm working with version 4.10.2. Assuming that's in "Downloads" the rest of what we need is
 ```
->> cd ~/PFTree
->> cp ~/Downloads/silo-4.10.2.tar .
->> tar -xvf silo-4.10.2.tar
->> mv silo-4.10.2 silo
->> cd silo
->> ./configure --disable-silex CC=gfortran CXX=gfortran
->> make
->> make install
+> cd ~/PFTree
+> cp ~/Downloads/silo-4.10.2.tar .
+> tar -xvf silo-4.10.2.tar
+> mv silo-4.10.2 silo
+> cd silo
+> ./configure --disable-silex
+> make
+> make install
 ```
-Yes, that IS `gfortran` you see there. We're cheating a bit here. Silo wasn't playing nice with the `clang` compiler and `gcc` actually points to `clang` by default in MacOS; this is the reason we *installed only gfortran* earlier. However, the `gfortran` we copied is actually built with support for C and C++ programs so we can just call it and it'll switch modes when it detects that this is not fortran source code. This way we don't have to mess with updating or changing symbolic links.
+The `silo-4.10.2 silo` line is technically optional, the key is that whatever this directory ends up being called needs to match your $SILO_DIR environment variable, so either 1) change the extracted directory name as shown here, or 2) update $SILO_DIR to match your particular version.
+
+#### A potential alternative
+It may be possible that Silo doesn't feel like building with your default compiler, it didn't for me, but there's a fairly simple work around. If that happens to you, replace the last three sets of commands with the following
+```
+> ./configure --disable-silex CC=gfortran CXX=gfortran
+> make
+> make install
+```
+
+Now, the astute observer will have noticed something a bit odd about the inline "CC" and "CXX" definitions, which set the C and C++ compilers to be used. Yes, that IS `gfortran` you see there, *not gcc*. I'm cheating a bit here but it's OK. As I said, the Silo build wasn't playing nice with the default `clang` compiler and if we were to use CC=gcc that can cause some issues because `gcc` actually points to `clang` by default in MacOS; this is the reason we *installed only gfortran* earlier. However, the `gfortran` we copied is actually built with support for C and C++ programs so we can just call it and it'll switch modes when it detects that this is not fortran source code. This way we don't have to mess with updating or changing symbolic links, which is overwriting Apple's links and making it easier for strange things to happen.
 
 
 ## 6.0 - Installing and testing ParFlow
 ### Installing with CMake
 CMake uses a separate build folder to "configure" everything, which is then copied to the "install" path after it all checks out. The complete set of instructions to build, install, and test are in the block below
 
-*Note: The cmake command is really long so be sure to scroll over and copy the whole thing if you're taking the copy/paste route*
+*Note: The cmake command below is really long so be sure to scroll over and copy the whole thing if you're wisely adopting the copy/paste route*
 ```
 > cd ~/PFTree
 > git clone https://github.com/parflow/parflow.git --branch master --single-branch
@@ -213,6 +224,14 @@ The following tests FAILED:
 	175 - clm_slope.tcl_3_3_1 (Failed)
 Errors while running CTest
 ```
-Since this was run on an M1 chip (8 cores total; 4-high, 4-low), all the tests that require more 8 cores failed. If you're on a Mac with an Apple chip you can verify that it is running natively by opening `Activity Monitor` while the `make test` is running. Find `parflow` and look in the "Architecture" column. If it says "Apple" you're running natively on the ARM chip; if it says "Intel" in that column then you're running through the "Rosetta 2" binary translator/emulator. You might see the latter if you inadvertently installed an Intel version of GCC. As of December 2020, if you open `Activity Monitor` and there is no "Architecture" column, news flash: you're on an Intel Mac. 
+Since this was run on an M1 chip (8 cores total; 4-high, 4-low), all the tests that require more 8 cores failed; this is completely normal behavior. If you're on a Mac with an Apple chip you can also verify that it is running natively by opening `Activity Monitor` while the `make test` is running since that takes, in this case, 326 seconds. In `Activity Monitor` find `parflow` and look in the "Architecture" column. If it says "Apple" you're running natively on the ARM chip; if it says "Intel" in that column then you're running through the "Rosetta 2" binary translator/emulator. You might see the latter if you inadvertently installed an Intel version of GCC. As of December 2020, if you open `Activity Monitor` and there is no "Architecture" column, news flash: you're on an Intel Mac. 
+
+### Optional cleanup
+Since ParFlow is now configured in the location identified by your $PARFLOW_DIR the temporary build folder we made is no longer necessary and can be removed if you'd like. To do so, assuming you are in `~/PFTree/build` 
+```
+> cd ..
+> rm -rf build
+````
+and it is no more, though it's not really necessary to do this. There are also some tarball archives in `~/PFTree` and also in `Downloads` but since most of those are small I generally like to keep them so I know I have a complete set of working components. 
 
 ***
