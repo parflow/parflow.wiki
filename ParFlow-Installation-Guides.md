@@ -23,6 +23,7 @@ Users are invited to contribute their own guides but please adhere to the follow
 
 [[MacOS-11.1 (Big Sur) - Factory-condition (M1 or Intel) - December 2020|MacOS-11.1-(Big-Sur)---Factory-condition]]
 
+[[Ubuntu 20.04.1 LTS - Factory-condition - February 2021|Ubuntu-20.04.1-LTS---Factory-condition]]
 
 ***
 
