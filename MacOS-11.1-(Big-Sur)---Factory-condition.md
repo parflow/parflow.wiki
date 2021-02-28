@@ -127,7 +127,7 @@ You can verify that those are defined using echo, for example `echo $MPI_DIR`
 The variables we set here that involve MPI will be used presently and rest of those variables will be used a bit later. As we move through the installation you'll see some of those environment variables names pop up in the various configure commands; in each case you can change the path to one more to your liking, just be sure the path you create matches the defined variables or, at best, things won't be where you expect.
 
 ### Download and install OpenMPI
-You can find OpenMPI on GitHub but as of today those tend to be developer versions and I'd suggest you only use that if you plan to work directly on OpenMPI. Fortunately for the rest of us, the `Releases` are very stable so we'll use the most recent at [OpenMPI downloads](https://www.open-mpi.org/software/ompi/v4.0/) which today is `openmpi-4.0.5.tar.gz` so go ahead and download that into "Downloads" paying attention to the extension of the file since there are multiple versions on the OpenMPI page. Next we'll navigate to PFTree and do the following
+You can find OpenMPI on GitHub but as of today those tend to be developer versions and I'd suggest you only use that if you plan to work directly on OpenMPI. Fortunately for the rest of us, the `Releases` are very stable so we'll use the most recent at [OpenMPI downloads](https://www.open-mpi.org/software/ompi/) which today is `openmpi-4.0.5.tar.gz` so go ahead and download that into "Downloads" paying attention to the extension of the file since there are multiple versions on the OpenMPI page. Next we'll navigate to PFTree and do the following
 ```
 > cd ~/PFTree
 > mv ~/Documents/openmpi-4.0.5.tar . 
@@ -163,7 +163,7 @@ Hypre has been moved over to GitHub so we can just clone the repository and inst
 The options passed to configure are important here as the latter points to a specific compiler version that is linked to OpenMPI. 
 
 ## 5.0 - Installing the Silo library
-We have to download the Silo library the old fashioned way but the latest version can be found here [SILO download](https://wci.llnl.gov/simulation/computer-codes/silo/downloads) and I'm working with version 4.10.2. Assuming that's in "Downloads" the rest of what we need is
+We have to download the Silo library the old fashioned way but the latest version can be found here [SILO download](https://wci.llnl.gov/simulation/computer-codes/silo/) and I'm working with version 4.10.2. Assuming that's in "Downloads" the rest of what we need is
 ```
 > cd ~/PFTree
 > cp ~/Downloads/silo-4.10.2.tar .
