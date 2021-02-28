@@ -132,6 +132,7 @@ You can find OpenMPI on GitHub but as of today those tend to be developer versio
 > cd ~/PFTree
 > mv ~/Documents/openmpi-4.0.5.tar . 
 > tar -xvf openmpi-4.0.5.tar
+> cd openmpi-4.0.5
 > ./configure --prefix=$MPI_DIR
 > make
 > make install
