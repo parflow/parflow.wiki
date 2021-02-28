@@ -15,6 +15,7 @@ Users are invited to contribute their own guides but please adhere to the follow
 4. Test all links before posting; use the most recent releases whenever possible
 5. Indicate important details about your system that might lead to failures on others' computers. This might include some basics like the number of cores/threads
 6. Please create a new page for your installation guide and add a link to it below; you may find it useful to copy an existing page 
+7. Please contact the author of a page *before* you go making a bunch of changes (so include your email). It's important to determine if a systematic error exists or if it's local to someone's computer
  
 ***
 
