@@ -28,7 +28,7 @@ Users are invited to contribute their own guides but please adhere to the follow
 ***
 
 ### Coming soon:
-These are in development and will be added as soon as they are completed (as of December 2020)
+These are in development and will be added as soon as they are completed (as of February 2021)
 
 1. **__How to do a quick update (i.e. sync to GitHub and rebuild)__**
 
