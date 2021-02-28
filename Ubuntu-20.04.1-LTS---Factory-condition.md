@@ -4,7 +4,7 @@
 February 28, 2021
 
 By Nick Engdahl
-
+(nick.engdahl@wsu.edu)
 
 *This is a step-by-step guide for installing ParFlow and its supporting libraries on Ubuntu 20.04.1 LTS. The installation is for a completely new computer or OS installation without any of the required programs, compilers, or libraries already installed.*
 
