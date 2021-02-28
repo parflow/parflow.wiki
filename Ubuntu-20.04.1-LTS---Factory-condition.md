@@ -112,27 +112,28 @@ That installation can take a long time but afterwards it can be verified with
    Open MPI release date: Dec 18, 2020
 ...
 ```
-There's likely a TON of output from that command but I'm just showing the first few (top) lines. If you see something like that then you're ready to move on.
+There's likely a TON of output from that command but I'm just showing the first few (top) lines. Your output should be similar but not necessarily exactly the same.
 
 One quick note: We are NOT installing OpenMPI in `/usr/local` on purpose so that multiple versions can co-exist. We've had some issues with incompatible versions. If you omit the `--prefix=$MPI_DIR` from the `./configure` command then the default installation path will be used instead and you also don't need the `MPI_DIR` and `MPI_RUN_DIR` environment variables.
 
 ## 4.0 - Installing the Hypre library
-Hypre has been moved over to GitHub so we can just clone the repository and install that way. The following commands will get it done for you
+Hypre is a library of solvers that ParFlow uses and it lives on GitHub. The simplest way to get it is to clone the repository and install from there. The following commands show you how to do that
 ```
 > cd ~/PFTree
 > git clone https://github.com/hypre-space/hypre.git --branch master --single-branch
 > cd hypre/src
-> ./configure --prefix=$HYPRE_DIR CC=$MPI_RUN_DIR/mpicc
+> ./configure --prefix=$HYPRE_DIR 
 > make
 > make install
 ```
-The options passed to configure are important here as the latter points to a specific compiler version that is linked to OpenMPI. 
+If for some reason the MPI version of the compiler isn't found you can change the configure line to `> ./configure --prefix=$HYPRE_DIR CC=$MPI_RUN_DIR/mpicc' but I didn't need to on wither system I tested this installation on.
 
 ## 5.0 - Installing the Silo library
-We have to download the Silo library the old fashioned way but the latest version can be found here [SILO download](https://wci.llnl.gov/simulation/computer-codes/silo/) and I'm working with version 4.10.2. Assuming that's in "Downloads" the rest of what we need is
+SILO is sort of like a library that defines a kind of database that ParFlow has used for a long time. To check the latest version go here [SILO download](https://wci.llnl.gov/simulation/computer-codes/silo/) and click on the Downloads tab. I'm working with version 4.10.2 but if the version changed update below accordingly.
 ```
 > cd ~/PFTree
-> cp ~/Downloads/silo-4.10.2.tar .
+> wget https://wci.llnl.gov/sites/wci/files/2021-01/silo-4.10.2.tgz
+> gunzip silo-4.10.2.tgz
 > tar -xvf silo-4.10.2.tar
 > mv silo-4.10.2 silo
 > cd silo
@@ -140,7 +141,7 @@ We have to download the Silo library the old fashioned way but the latest versio
 > make
 > make install
 ```
-The `silo-4.10.2 silo` line is technically optional, the key is that whatever this directory ends up being called needs to match your $SILO_DIR environment variable, so either 1) change the extracted directory name as shown here, or 2) update $SILO_DIR to match your particular version.
+The `mv silo-4.10.2 silo` line is strictly optional but the key is that whatever this directory ends up being called needs to match your $SILO_DIR environment variable. That means you need to either 1) change the extracted directory name as shown here, or 2) update $SILO_DIR to match your particular version.
 
 #### A potential alternative
 It may be possible that Silo doesn't feel like building with your default compiler, it didn't for me, but there's a fairly simple work around. If that happens to you, replace the last three sets of commands with the following
