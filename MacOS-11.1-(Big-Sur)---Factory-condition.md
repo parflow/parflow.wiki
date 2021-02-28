@@ -175,7 +175,7 @@ We have to download the Silo library the old fashioned way but the latest versio
 > make
 > make install
 ```
-The `silo-4.10.2 silo` line is technically optional, the key is that whatever this directory ends up being called needs to match your $SILO_DIR environment variable, so either 1) change the extracted directory name as shown here, or 2) update $SILO_DIR to match your particular version.
+The `mv silo-4.10.2 silo` line is technically optional, the key is that whatever this directory ends up being called needs to match your $SILO_DIR environment variable, so either 1) change the extracted directory name as shown here, or 2) update $SILO_DIR to match your particular version.
 
 #### A potential alternative
 It may be possible that Silo doesn't feel like building with your default compiler, it didn't for me, but there's a fairly simple work around. If that happens to you, replace the last three sets of commands with the following
