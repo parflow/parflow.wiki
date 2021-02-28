@@ -143,55 +143,27 @@ SILO is sort of like a library that defines a kind of database that ParFlow has 
 ```
 The `mv silo-4.10.2 silo` line is strictly optional but the key is that whatever this directory ends up being called needs to match your $SILO_DIR environment variable. That means you need to either 1) change the extracted directory name as shown here, or 2) update $SILO_DIR to match your particular version.
 
-#### A potential alternative
-It may be possible that Silo doesn't feel like building with your default compiler, it didn't for me, but there's a fairly simple work around. If that happens to you, replace the last three sets of commands with the following
-```
-> ./configure --disable-silex CC=gfortran CXX=gfortran
-> make
-> make install
-```
-
-Now, the astute observer will have noticed something a bit odd about the inline "CC" and "CXX" definitions, which set the C and C++ compilers to be used. Yes, that IS `gfortran` you see there, *not gcc*. I'm cheating a bit here but it's OK. As I said, the Silo build wasn't playing nice with the default `clang` compiler and if we were to use CC=gcc that can cause some issues because `gcc` actually points to `clang` by default in MacOS; this is the reason we *installed only gfortran* earlier. However, the `gfortran` we copied is actually built with support for C and C++ programs so we can just call it and it'll switch modes when it detects that this is not fortran source code. This way we don't have to mess with updating or changing symbolic links, which is overwriting Apple's links and making it easier for strange things to happen.
-
 
 ## 6.0 - Installing and testing ParFlow
 ### Installing with CMake
 CMake uses a separate build folder to "configure" everything, which is then copied to the "install" path after it all checks out. The complete set of instructions to build, install, and test are in the block below
 
-*Note: The cmake command below is really long so be sure to scroll over and copy the whole thing if you're wisely adopting the copy/paste route*
+*Note: The cmake command below is really long so be sure to scroll over and copy the whole thing if you're clever and using a copy/paste driven strategy. Also, it IS NOT the same as the command for MacOS! Ubuntu one needs an extra flag at the end)*
 ```
 > cd ~/PFTree
 > git clone https://github.com/parflow/parflow.git --branch master --single-branch
 > mkdir build
 > cd build
-> cmake ../parflow -DCMAKE_INSTALL_PREFIX=$PARFLOW_DIR -DHYPRE_ROOT=$HYPRE_DIR -DPARFLOW_AMPS_LAYER=mpi1 -DPARFLOW_AMPS_SEQUENTIAL_IO=true -DPARFLOW_ENABLE_TIMING=true -DSILO_ROOT=$SILO_DIR -DPARFLOW_HAVE_CLM=ON
+> cmake ../parflow -DCMAKE_INSTALL_PREFIX=$PARFLOW_DIR -DHYPRE_ROOT=$HYPRE_DIR -DPARFLOW_AMPS_LAYER=mpi1 -DPARFLOW_AMPS_SEQUENTIAL_IO=true -DPARFLOW_ENABLE_TIMING=true -DSILO_ROOT=$SILO_DIR -DPARFLOW_HAVE_CLM=ON -DTCL_INCLUDE_PATH=/usr/include/tcl8.6
 > make 
 > make install
 ```
-Now, we're going to test ParFlow as the final step in the installation process. To do so, we'll use the built in test script
+Lastly be sure to test ParFlow using the built in test script
 ```
 > make test
 ```
-If MOST of those pass, you should be all set. They probably won't all pass because some might use processor topologies you don't have. For example, if one of the tests requires 8 cores and you only have 6, that one is going to fail.  
+If MOST of those pass, you should be all set. Most computers will see at least some of them (sometimes lots of them) fail because certain tests may use processor topologies you don't have. For example, if one of the tests requires 8 cores and you only have 6, that one is going to fail.  
 
-
-To give you a better idea, at the end of make test you'll see something like this (at the bottom):
-```
-97% tests passed, 7 tests failed out of 212
-
-Total Test time (real) = 326.45 sec
-
-The following tests FAILED:
-	100 - default_single.tcl_3_3_3 (Failed)
-	108 - default_richards.tcl_3_3_3 (Failed)
-	151 - clm.tcl_3_3_1 (Failed)
-	157 - clm.jac.tcl_3_3_1 (Failed)
-	163 - clm_forc_veg.tcl_3_3_1 (Failed)
-	169 - clm_varDZ.tcl_3_3_1 (Failed)
-	175 - clm_slope.tcl_3_3_1 (Failed)
-Errors while running CTest
-```
-Since this was run on an M1 chip (8 cores total; 4-high, 4-low), all the tests that require more 8 cores failed; this is completely normal behavior. If you're on a Mac with an Apple chip you can also verify that it is running natively by opening `Activity Monitor` while the `make test` is running since that takes, in this case, 326 seconds. In `Activity Monitor` find `parflow` and look in the "Architecture" column. If it says "Apple" you're running natively on the ARM chip; if it says "Intel" in that column then you're running through the "Rosetta 2" binary translator/emulator. You might see the latter if you inadvertently installed an Intel version of GCC. As of December 2020, if you open `Activity Monitor` and there is no "Architecture" column, news flash: you're on an Intel Mac. 
 
 ### Optional cleanup
 Since ParFlow is now configured in the location identified by your $PARFLOW_DIR the temporary build folder we made is no longer necessary and can be removed if you'd like. To do so, assuming you are in `~/PFTree/build` 
@@ -199,6 +171,6 @@ Since ParFlow is now configured in the location identified by your $PARFLOW_DIR 
 > cd ..
 > rm -rf build
 ````
-and it is no more, though it's not really necessary to do this. There are also some tarball archives in `~/PFTree` and also in `Downloads` but since most of those are small I generally like to keep them so I know I have a complete set of working components. 
+It's not really necessary to do this but you can if you want to (definitely leave it if you plan on updating your ParFlow build). There are also some tarball archives in `~/PFTree` but since most of those are small I generally like to keep them so I know I have a complete set of working components. 
 
 ***
