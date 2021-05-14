@@ -117,3 +117,7 @@ Future task will be to build this and publish somewhere.
 
 - [ ] ParFlow utilities has a readme.   Needs to be moved to pftools manual.
 
+- [ ] Make sure we have links to the examples from the short courses  
+      https://github.com/hydroframe/ParFlow_Short_Course
+      https://github.com/hydroframe/ParFlow_Advanced_ShortCourse
+
