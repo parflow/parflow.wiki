@@ -81,7 +81,7 @@ From there we can get CMake setup with the following (update version numbers as 
 > wget https://github.com/Kitware/CMake/releases/download/v3.19.4/cmake-3.19.4.tar.gz
 > gunzip cmake-3.19.4.tar.gz
 > tar -xvf cmake-3.19.4.tar
-> cd cmake-3.19.4.tar
+> cd cmake-3.19.4
 > ./bootstrap -- -DCMAKE_USE_OPENSSL=OFF
 > make
 > sudo make install
