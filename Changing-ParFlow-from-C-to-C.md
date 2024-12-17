@@ -12,21 +12,26 @@ The development team is considering moving ParFlow from C to C++. What does this
 
 * Initial responses have been positive, have we reached consensus
 * What version of C++?, need to decide on version
-** C++20 seems safe
-** C++23 ??
-*** C++23 was published in 2024
-*** GCC 11 has some support for C++23 features
-** C++26,  This is too new.
+  * C++20 seems safe
+  * C++23 ??
+    * C++23 was published in 2024
+    * GCC 11 has some support for C++23 features
+  * C++26,  This is too new.
+  * Should we go with C++20?
 
 * PFTOOLS development?
-** The Python/TCL bindings should stay in C (??)
-** Developers could use C++ and link with C++ libraries?
+  * The Python/TCL bindings should stay in C (??)
+  * Developers can use C++ and link with C++ libraries.
+  * Propose deferring converting PFTOOLS for a second phase.
 
 # Implementation Plan
 
 * Final ParFlow release using C would be done ~ Feb 1, 2025
-* ParFlow version bumped to 2.0 to signify this major change
-* CMake and file renamings would be done in 2.0 to use C++ for all of pfsimulator code.
-* Would keep embedding API as C wrappers to make embedding ParFlow in Fortran and other languages easy.
+* ParFlow version bumped to 2.0 to signify this as a major change, also we have been at 1.X for 30+ years.
+* CMake and file suffix renamings would be done in 2.0 to use C++ for all of pfsimulator code.
+* Keep embedding API as C wrappers to make embedding ParFlow in Fortran and other languages easy.
+  * C is can be called from most languages so is better embedding API language.
+* ParFlow 2.0 release in July time frame.
+
 
 
