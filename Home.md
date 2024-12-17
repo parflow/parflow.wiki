@@ -6,5 +6,7 @@ Welcome to the ParFlow Wiki. As of December 2020, we're starting to expand the c
 
 [[ParFlow Installation Guides|ParFlow Installation Guides]]
 
+[[Developer Discussions]]
+
 ***
 
