@@ -8,7 +8,7 @@ The development team is considering moving ParFlow from C to C++. What does this
 * Developers are allowed to use C++ libraries.
 
 
-# Open Questions?
+# Open Questions
 
 * Initial responses have been positive, have we reached consensus
 * What version of C++?, need to decide on version
