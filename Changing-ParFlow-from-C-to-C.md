@@ -26,7 +26,7 @@ The development team is considering moving ParFlow from C to C++. What does this
 
 # Implementation Plan
 
-* Final ParFlow release using C would be done ~ Feb 1, 2025
+* Final ParFlow release using C would be done in Jan 2025
 * ParFlow version bumped to 2.0 to signify this as a major change, also we have been at 1.X for 30+ years.
 * CMake and file suffix renamings would be done in 2.0 to use C++ for all of pfsimulator code.
 * Keep embedding API as C wrappers to make embedding ParFlow in Fortran and other languages easy.
