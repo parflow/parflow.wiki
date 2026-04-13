@@ -23,7 +23,7 @@ ParFlow I/O is currently not structured and desperately could use a design of so
 
 Use a couple of key concepts:
 
-StateManager Class
+## StateManager Class
 
 The primary purpose of this class is to manage state variables (E.G. velocity, porosity).   The state would be removed from the modules.
 
