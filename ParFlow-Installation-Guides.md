@@ -1,9 +1,4 @@
-This page contains a collection of guides meant to help users find the most similar tutorial for their particular computational setup. Each post is tagged with the OS details it was tested on and the installation type: 
-* _Factory condition_ = "factory new" computer/OS installation with no modifications
-* _New install_ = ParFlow has never been installed before but system is not new; changes to the process may be necessary for your computer
-* _Upgrade_ = ParFlow or components may have been installed before; removal of outdated components may be necessary; changes to the process may be necessary for your computer
-
-For example, **_MacOS-11.1 (Big Sur) - Factory condition_**
+This page contains a collection of guides meant to help users find the most similar tutorial for their particular computational setup. Each post is tagged with the OS details it was tested on and the installation type.
 
 Users are invited to contribute their own guides but please adhere to the following guidelines:
 1. Use GitHub markdown notation. Text to be entered in the command line should be placed in a code block as (see .md source):
@@ -22,11 +17,17 @@ Users are invited to contribute their own guides but please adhere to the follow
 # Available installation guides
 *As new guides are released they will be added here*
 
-[[MacOS-11.1 (Big Sur) - Factory-condition (M1 or Intel) - December 2020|MacOS-11.1-(Big-Sur)---Factory-condition]]
+[[MacOS Install Guide]]
 
-[[Ubuntu 20.04.1 LTS - Factory-condition - February 2021|Ubuntu-20.04.1-LTS---Factory-condition]]
+[[Linux install Guide]]
 
 [[Docker]]
+
+[[Docker container with python packages]]
+
+[[Installing ParFlow from pre-build binaries (Linux and MacOS)]]
+
+[[Using ParFlow in a GitHub codespace]]
 
 ***
 

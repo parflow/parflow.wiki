@@ -74,14 +74,13 @@ Since we're installing a bunch of stuff that is associated with ParFlow it's usu
 > cd PFTree
 ```
 
-
 From there we can get CMake setup with the following (update version numbers as needed)
 ```
 > cd ~/PFTree
-> wget https://github.com/Kitware/CMake/releases/download/v3.19.4/cmake-3.19.4.tar.gz
-> gunzip cmake-3.19.4.tar.gz
-> tar -xvf cmake-3.19.4.tar
-> cd cmake-3.19.4
+> wget https://github.com/Kitware/CMake/releases/download/v4.4.5/cmake-4.4.5.tar.gz
+> gunzip cmake-4.4.5.tar.gz 
+> tar -xvf cmake-4.4.5.tar
+> cd cmake-4.4.5/
 > ./bootstrap -- -DCMAKE_USE_OPENSSL=OFF
 > make
 > sudo make install

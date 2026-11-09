@@ -1,7 +1,7 @@
 # A ParFlow Installation Guide
-# MacOS-11.1 (Big Sur) - Factory condition (M1 or Intel chip)
+# MacOS-26.6 (Tahoe) - (Apple or Intel chip)
 
-December 20, 2020
+November 5, 2026
 
 By Nick Engdahl
 (nick.engdahl@wsu.edu)
@@ -81,11 +81,16 @@ gcc version 11.0.0 20201128 (experimental) (GCC)
 ```
 Again, your version info may differ. The important thing here is to verify the `Target: aarch64-apple-darwin20` which shows that this is for Apple's ARM chip.
 
+*Note: Your macOS might quarantine the files. In case you get a popup window saying "the file cannot be opened", you can fix this by running:*
+
+```
+sudo xattr -dr com.apple.quarantine /usr/local/bin/gfortran /usr/local/libexec/gcc /usr/local/lib
+```
 
 ## 2.0 - CMake setup
 CMake is used to build the ParFlow package and can be used to build some of the supporting packages. It's not included with MacOS by default but is fairly simple to build. You can find the latest build on the CMake downloads page here: [CMake downloads](https://cmake.org/download/)
 
-Click on the "cmake-3.19.2.tar.gz" version to download it to "Downloads" and it should be unzipped automatically. Note that this is the source code NOT the pre-built binary. 
+Click on the "cmake-4.5.0-rc3.tar.gz" version to download it to "Downloads" and it should be unzipped automatically. Note that this is the source code NOT the pre-built binary. (This is the current latest build, you can also check the CMake version minimum required in the ParFlow repo).
 
 ### Build a "home" for ParFlow
 Since we're installing a bunch of stuff, it's often helpful not to clutter Downloads, so we'll make a folder to hold all our ParFlow things. In a terminal we'll do the following
@@ -98,9 +103,9 @@ Since we're installing a bunch of stuff, it's often helpful not to clutter Downl
 
 Do all the following from within "PFTree" to get CMake setup (update version numbers as needed)
 ```
-> cp ~/Downloads/cmake-3.19.2.tar .
-> tar -xvf cmake-3.19.2.tar
-> cd cmake-3.19.2
+> cp ~/Downloads/cmake-4.5.0-rc3.tar .
+> tar -xvf cmake-4.5.0-rc3.tar
+> cd cmake-4.5.0-rc3
 > ./bootstrap 
 > make
 > sudo make install
@@ -131,7 +136,7 @@ The variables we set here that involve MPI will be used presently and rest of th
 You can find OpenMPI on GitHub but as of today those tend to be developer versions and I'd suggest you only use that if you plan to work directly on OpenMPI. Fortunately for the rest of us, the `Releases` are very stable so we'll use the most recent at [OpenMPI downloads](https://www.open-mpi.org/software/ompi/) which today is `openmpi-4.0.5.tar.gz` so go ahead and download that into "Downloads" paying attention to the extension of the file since there are multiple versions on the OpenMPI page. Next we'll navigate to PFTree and do the following
 ```
 > cd ~/PFTree
-> mv ~/Documents/openmpi-4.0.5.tar . 
+> mv ~/Downloads/openmpi-4.0.5.tar . 
 > tar -xvf openmpi-4.0.5.tar
 > cd openmpi-4.0.5
 > ./configure --prefix=$MPI_DIR
